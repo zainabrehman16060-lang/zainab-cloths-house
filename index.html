@@ -6,34 +6,45 @@
     <title>Zainab Cloths House</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-        body { background-color: #f9f9f9; color: #333; }
+        body { background-color: #f8f5ff; color: #333; }
         
-        /* Header */
-        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .logo { font-size: 20px; font-weight: bold; color: #1a3c2b; border: 2px solid #d4af37; padding: 5px 10px; border-radius: 50%; }
-        .menu-icon { font-size: 25px; cursor: pointer; }
-        .cart-icon { background: #d4af37; color: white; padding: 8px 12px; border-radius: 50%; font-size: 18px; }
+        /* Header - White */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: white; box-shadow: 0 2px 10px rgba(106, 27, 154, 0.1); position: sticky; top: 0; z-index: 999; }
+        .logo { font-size: 20px; font-weight: bold; color: #4a148c; border: 2px solid #7b1fa2; padding: 5px 12px; border-radius: 50%; background: #f3e5f5; }
+        .menu-icon, .cart-icon { cursor: pointer; }
+        .menu-icon { font-size: 25px; color: #4a148c; }
+        .cart-icon { background: #7b1fa2; color: white; padding: 8px 12px; border-radius: 50%; font-size: 18px; }
 
-        /* Hero Banner */
-        .hero { background: #1a3c2b; color: white; padding: 20px; text-align: center; }
+        /* Hero Banner - Purple */
+        .hero { background: linear-gradient(135deg, #4a148c 0%, #7b1fa2 50%, #9c27b0 100%); color: white; padding: 30px 20px; text-align: center; }
         .hero-content { display: flex; flex-direction: column; align-items: center; }
-        .hero img { width: 100%; max-width: 350px; border-radius: 10px; margin-bottom: 15px; }
-        .hero h1 { color: #d4af37; font-size: 24px; margin-bottom: 10px; }
-        .hero p { font-size: 14px; margin-bottom: 15px; line-height: 1.5; }
-        .price { background: #d4af37; color: #000; padding: 8px 15px; border-radius: 5px; font-weight: bold; display: inline-block; margin-bottom: 15px; font-size: 18px; }
-        .btn { display: inline-block; background: #d4af37; color: #000; padding: 10px 20px; text-decoration: none; font-weight: bold; border-radius: 5px; margin: 5px; }
+        .hero img { width: 100%; max-width: 320px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); border: 3px solid white; }
+        .hero h1 { color: white; font-size: 26px; margin-bottom: 10px; letter-spacing: 1px; }
+        .hero p { font-size: 14px; margin-bottom: 15px; line-height: 1.5; color: #f3e5f5; }
+        .price { background: white; color: #4a148c; padding: 10px 25px; border-radius: 30px; font-weight: bold; display: inline-block; margin-bottom: 15px; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        
+        /* Buttons */
+        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+        .btn { display: inline-block; background: white; color: #4a148c; padding: 12px 22px; text-decoration: none; font-weight: bold; border-radius: 8px; cursor: pointer; border: none; transition: 0.3s; font-size: 14px; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
         .btn-wa { background: #25D366; color: white; }
+        .btn-wa:hover { background: #1ebe57; }
 
-        /* Tagline Strip */
-        .tagline { background: #0f241a; color: #d4af37; text-align: center; padding: 12px; font-weight: bold; font-size: 15px; }
+        /* Tagline Strip - Dark Purple */
+        .tagline { background: #2e0845; color: #e1bee7; text-align: center; padding: 12px; font-weight: bold; font-size: 15px; letter-spacing: 1px; }
 
-        /* Description Section */
-        .about { padding: 30px 20px; background: white; }
-        .about h2 { color: #1a3c2b; font-size: 22px; margin-bottom: 15px; }
-        .about p { line-height: 1.6; color: #555; margin-bottom: 15px; font-size: 15px; }
+        /* Description Section - White */
+        .about { padding: 35px 20px; background: white; margin: 15px; border-radius: 15px; box-shadow: 0 4px 15px rgba(123, 31, 162, 0.1); }
+        .about h2 { color: #4a148c; font-size: 24px; margin-bottom: 15px; }
+        .about p { line-height: 1.7; color: #555; margin-bottom: 15px; font-size: 15px; }
+        .about h3 { font-family: cursive; color: #7b1fa2; margin-top: 10px; }
 
         /* Floating WhatsApp */
-        .float-wa { position: fixed; bottom: 20px; left: 20px; background: #25D366; color: white; padding: 12px 15px; border-radius: 50%; font-size: 22px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .float-wa { position: fixed; bottom: 20px; left: 20px; background: #25D366; color: white; padding: 14px 16px; border-radius: 50%; font-size: 22px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 1000; transition: 0.3s; }
+        .float-wa:hover { transform: scale(1.1); }
+
+        /* Alert Box */
+        .alert { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: #4a148c; color: white; padding: 12px 25px; border-radius: 8px; display: none; z-index: 2000; font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
     </style>
 </head>
 <body>
@@ -41,24 +52,24 @@
     <!-- Header -->
     <header>
         <div class="logo">ZCH</div>
-        <div class="menu-icon">☰</div>
-        <div class="cart-icon">🛒</div>
+        <div class="menu-icon" onclick="showAlert('Menu jald aa raha hai!')">☰</div>
+        <div class="cart-icon" onclick="showAlert('Aapka cart khali hai')">🛒</div>
     </header>
 
     <!-- Hero Banner -->
     <section class="hero">
         <div class="hero-content">
             <!-- Apni cloths ki photo ka link yahan lagayein -->
-            <img src="https://via.placeholder.com/300x350?text=Zainab+Cloths+House" alt="Zainab Cloths House">
+            <img src="https://via.placeholder.com/300x350/e1bee7/4a148c?text=Zainab+Cloths+House" alt="Zainab Cloths House">
             
             <h1>ZAINAB CLOTHS HOUSE</h1>
             <p>Premium Quality • Timeless Style • Elegant Fashion</p>
             
-            <div class="price">Rs. 1,999 Only</div>
+            <div class="price">Rs. 999 Only</div>
             
-            <div>
-                <a href="#" class="btn">SHOP NOW ➔</a>
-                <a href="https://wa.me/923001234567" class="btn btn-wa">Order on WhatsApp</a>
+            <div class="btn-group">
+                <a href="https://wa.me/923058594571?text=Assalam%20o%20Alaikum!%20Mujhe%20Zainab%20Cloths%20House%20se%20suit%20order%20karna%20hai." class="btn">SHOP NOW ➔</a>
+                <a href="https://wa.me/923058594571?text=Assalam%20o%20Alaikum!%20Mujhe%20Zainab%20Cloths%20House%20se%20suit%20order%20karna%20hai." class="btn btn-wa">Order on WhatsApp</a>
             </div>
         </div>
     </section>
@@ -73,11 +84,23 @@
         <h2>Elegance Inspired by Tradition</h2>
         <p>At Zainab Cloths House, we believe fashion should feel special, comfortable, and confident. Our collection brings together premium fabrics and modern designs for a style inspired by elegance.</p>
         <p>Make every outfit an opportunity to express yourself, embrace comfort, and shine with confidence.</p>
-        <h3 style="font-family: cursive; color: #1a3c2b;">Zainab Cloths House — Elegant Fashion.</h3>
+        <h3>Zainab Cloths House — Elegant Fashion.</h3>
     </section>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/923001234567" class="float-wa">💬</a>
+    <a href="https://wa.me/923058594571?text=Assalam%20o%20Alaikum!%20Mujhe%20Zainab%20Cloths%20House%20se%20suit%20order%20karna%20hai." class="float-wa">💬</a>
+
+    <!-- Alert Box -->
+    <div id="alertBox" class="alert"></div>
+
+    <script>
+        function showAlert(msg) {
+            const box = document.getElementById('alertBox');
+            box.innerText = msg;
+            box.style.display = 'block';
+            setTimeout(() => { box.style.display = 'none'; }, 2500);
+        }
+    </script>
 
 </body>
 </html>
