@@ -4,103 +4,241 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zainab Cloths House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-        body { background-color: #f8f5ff; color: #333; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #fff; color: #333; overflow-x: hidden; }
         
-        /* Header - White */
-        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: white; box-shadow: 0 2px 10px rgba(106, 27, 154, 0.1); position: sticky; top: 0; z-index: 999; }
-        .logo { font-size: 20px; font-weight: bold; color: #4a148c; border: 2px solid #7b1fa2; padding: 5px 12px; border-radius: 50%; background: #f3e5f5; }
-        .menu-icon, .cart-icon { cursor: pointer; }
-        .menu-icon { font-size: 25px; color: #4a148c; }
-        .cart-icon { background: #7b1fa2; color: white; padding: 8px 12px; border-radius: 50%; font-size: 18px; }
+        /* Top Header */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo-box { display: flex; align-items: center; gap: 8px; }
+        .logo-circle { width: 45px; height: 45px; border-radius: 50%; background: #3d1e6d; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; border: 2px solid #d4af37; }
+        .menu-icon, .cart-icon { font-size: 22px; cursor: pointer; color: #3d1e6d; }
+        .cart-icon { background: #d4af37; color: #fff; padding: 6px 10px; border-radius: 50%; font-size: 16px; }
 
-        /* Hero Banner - Purple */
-        .hero { background: linear-gradient(135deg, #4a148c 0%, #7b1fa2 50%, #9c27b0 100%); color: white; padding: 30px 20px; text-align: center; }
-        .hero-content { display: flex; flex-direction: column; align-items: center; }
-        .hero img { width: 100%; max-width: 320px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); border: 3px solid white; }
-        .hero h1 { color: white; font-size: 26px; margin-bottom: 10px; letter-spacing: 1px; }
-        .hero p { font-size: 14px; margin-bottom: 15px; line-height: 1.5; color: #f3e5f5; }
-        .price { background: white; color: #4a148c; padding: 10px 25px; border-radius: 30px; font-weight: bold; display: inline-block; margin-bottom: 15px; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
-        
-        /* Buttons */
-        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
-        .btn { display: inline-block; background: white; color: #4a148c; padding: 12px 22px; text-decoration: none; font-weight: bold; border-radius: 8px; cursor: pointer; border: none; transition: 0.3s; font-size: 14px; }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        .btn-wa { background: #25D366; color: white; }
-        .btn-wa:hover { background: #1ebe57; }
+        /* Scrolling Strip */
+        .scrolling-strip { background: #2e0845; color: #fff; padding: 8px 0; overflow: hidden; white-space: nowrap; font-size: 13px; }
+        .scrolling-strip span { display: inline-block; animation: scroll 15s linear infinite; padding-left: 100%; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-        /* Tagline Strip - Dark Purple */
-        .tagline { background: #2e0845; color: #e1bee7; text-align: center; padding: 12px; font-weight: bold; font-size: 15px; letter-spacing: 1px; }
+        /* Hero Banner */
+        .hero-banner { background: linear-gradient(135deg, #4a148c, #7b1fa2); color: #fff; text-align: center; padding: 20px; }
+        .hero-banner h1 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px; }
+        .hero-banner p { font-size: 13px; color: #e1bee7; }
+        .hero-banner .badge { display: inline-block; background: #d4af37; color: #000; padding: 4px 12px; border-radius: 20px; font-weight: bold; margin: 10px 0; font-size: 14px; }
 
-        /* Description Section - White */
-        .about { padding: 35px 20px; background: white; margin: 15px; border-radius: 15px; box-shadow: 0 4px 15px rgba(123, 31, 162, 0.1); }
-        .about h2 { color: #4a148c; font-size: 24px; margin-bottom: 15px; }
-        .about p { line-height: 1.7; color: #555; margin-bottom: 15px; font-size: 15px; }
-        .about h3 { font-family: cursive; color: #7b1fa2; margin-top: 10px; }
+        /* About Section */
+        .about-section { padding: 40px 20px; text-align: center; max-width: 800px; margin: auto; }
+        .about-section h2 { font-family: 'Playfair Display', serif; color: #3d1e6d; font-size: 26px; margin-bottom: 15px; }
+        .about-section p { color: #666; font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+        .shop-btn { display: inline-block; background: linear-gradient(90deg, #4a148c, #d4af37); color: #fff; padding: 12px 40px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 15px; box-shadow: 0 4px 10px rgba(74,20,140,0.3); }
+
+        /* Main Model Image */
+        .model-section { padding: 20px; text-align: center; }
+        .model-section img { width: 100%; max-width: 600px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+
+        /* Features Section */
+        .features { padding: 40px 20px; text-align: center; background: #faf7ff; }
+        .features h2 { font-family: 'Playfair Display', serif; color: #3d1e6d; margin-bottom: 25px; font-size: 24px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 600px; margin: auto; }
+        .feature-item { background: #fff; padding: 20px 10px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .feature-icon { width: 60px; height: 60px; border-radius: 50%; background: #f3e5f5; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 28px; border: 2px solid #d4af37; }
+        .feature-item p { font-weight: bold; color: #3d1e6d; font-size: 14px; }
+
+        /* Product Section */
+        .products { padding: 40px 20px; text-align: center; }
+        .products h2 { font-family: 'Playfair Display', serif; color: #3d1e6d; font-size: 26px; margin-bottom: 20px; }
+        .product-card { display: flex; flex-direction: column; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); max-width: 500px; margin: auto; text-align: left; }
+        .product-card img { width: 100%; height: 300px; object-fit: cover; }
+        .product-info { padding: 20px; }
+        .product-info h3 { color: #3d1e6d; font-size: 18px; margin-bottom: 5px; }
+        .stars { color: #d4af37; font-size: 16px; margin-bottom: 10px; }
+        .old-price { text-decoration: line-through; color: #999; font-size: 14px; }
+        .new-price { color: #7b1fa2; font-size: 22px; font-weight: bold; }
+        .add-cart { display: inline-block; background: #2e0845; color: #fff; padding: 10px 25px; border-radius: 25px; text-decoration: none; font-weight: bold; margin-top: 12px; font-size: 14px; }
+
+        /* Before & After */
+        .before-after { padding: 40px 20px; text-align: center; background: #fff; }
+        .before-after h2 { font-family: 'Playfair Display', serif; color: #3d1e6d; font-size: 24px; margin-bottom: 15px; }
+        .before-after p { color: #666; font-size: 14px; margin-bottom: 20px; }
+        .ba-grid { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .ba-card { position: relative; width: 260px; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .ba-card img { width: 100%; height: 350px; object-fit: cover; }
+        .ba-label { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: #2e0845; color: #d4af37; padding: 4px 20px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+
+        /* Why Shop With Us */
+        .why-us { padding: 40px 20px; background: #faf7ff; text-align: center; }
+        .why-us h2 { font-family: 'Playfair Display', serif; color: #3d1e6d; margin-bottom: 25px; }
+        .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 600px; margin: auto; }
+        .why-item { background: #fff; padding: 20px 10px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .why-item .icon { font-size: 28px; margin-bottom: 8px; }
+        .why-item h4 { color: #3d1e6d; font-size: 14px; margin-bottom: 5px; }
+        .why-item p { font-size: 12px; color: #666; }
+
+        /* Commitment Box */
+        .commitment { background: #1a0b2e; color: #fff; padding: 40px 20px; text-align: center; margin: 20px; border-radius: 20px; }
+        .commitment h2 { font-family: 'Playfair Display', serif; color: #d4af37; font-size: 24px; margin-bottom: 15px; }
+        .commitment p { font-size: 14px; color: #ddd; line-height: 1.6; margin-bottom: 20px; }
+        .commitment h3 { color: #fff; border-top: 1px solid #555; padding-top: 15px; font-size: 18px; }
+
+        /* Reviews */
+        .reviews { background: #1a0b2e; color: #fff; padding: 40px 20px; text-align: center; }
+        .reviews h2 { font-family: 'Playfair Display', serif; color: #d4af37; margin-bottom: 15px; }
+        .review-card { background: #fff; color: #333; padding: 20px; border-radius: 15px; max-width: 400px; margin: 15px auto; text-align: left; }
+        .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .review-avatar { width: 40px; height: 40px; background: #3d1e6d; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .review-card h4 { font-size: 14px; color: #3d1e6d; }
+        .review-card p { font-size: 13px; color: #555; line-height: 1.5; }
+
+        /* Footer */
+        footer { background: #fff; padding: 30px 20px; text-align: center; border-top: 1px solid #eee; }
+        .footer-logo { width: 60px; height: 60px; border-radius: 50%; background: #3d1e6d; color: #d4af37; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; border: 2px solid #d4af37; }
+        .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 15px; }
+        .footer-links a { color: #333; text-decoration: none; font-size: 14px; font-weight: 500; }
+        .social-icons { display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; }
+        .social-icons span { background: #1a0b2e; color: #fff; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; }
+        .copyright { font-size: 12px; color: #999; }
 
         /* Floating WhatsApp */
-        .float-wa { position: fixed; bottom: 20px; left: 20px; background: #25D366; color: white; padding: 14px 16px; border-radius: 50%; font-size: 22px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 1000; transition: 0.3s; }
-        .float-wa:hover { transform: scale(1.1); }
-
-        /* Alert Box */
-        .alert { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: #4a148c; color: white; padding: 12px 25px; border-radius: 8px; display: none; z-index: 2000; font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .float-wa { position: fixed; bottom: 20px; left: 20px; background: #25D366; color: #fff; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 1000; }
     </style>
 </head>
 <body>
 
     <!-- Header -->
     <header>
-        <div class="logo">ZCH</div>
-        <div class="menu-icon" onclick="showAlert('Menu jald aa raha hai!')">☰</div>
-        <div class="cart-icon" onclick="showAlert('Aapka cart khali hai')">🛒</div>
+        <div class="logo-box">
+            <div class="logo-circle">ZCH</div>
+        </div>
+        <div class="menu-icon">☰</div>
+        <div class="cart-icon">🛒</div>
     </header>
 
+    <!-- Scrolling Strip -->
+    <div class="scrolling-strip">
+        <span>✦ Suits Starting from Rs. 999 Only ✦ Premium Quality Fabrics ✦ Free Delivery Across Pakistan ✦ Cash on Delivery Available ✦ Order Now on WhatsApp: 0305 8594571 ✦</span>
+    </div>
+
     <!-- Hero Banner -->
-    <section class="hero">
-        <div class="hero-content">
-            <!-- Apni cloths ki photo ka link yahan lagayein -->
-            <img src="https://via.placeholder.com/300x350/e1bee7/4a148c?text=Zainab+Cloths+House" alt="Zainab Cloths House">
-            
-            <h1>ZAINAB CLOTHS HOUSE</h1>
-            <p>Premium Quality • Timeless Style • Elegant Fashion</p>
-            
-            <div class="price">Rs. 999 Only</div>
-            
-            <div class="btn-group">
-                <a href="https://wa.me/923058594571?text=Assalam%20o%20Alaikum!%20Mujhe%20Zainab%20Cloths%20House%20se%20suit%20order%20karna%20hai." class="btn">SHOP NOW ➔</a>
-                <a href="https://wa.me/923058594571?text=Assalam%20o%20Alaikum!%20Mujhe%20Zainab%20Cloths%20House%20se%20suit%20order%20karna%20hai." class="btn btn-wa">Order on WhatsApp</a>
+    <section class="hero-banner">
+        <h1>ZAINAB CLOTHS HOUSE</h1>
+        <p>Natural Care? No, Natural Style! Premium Quality • Timeless Elegance</p>
+        <div class="badge">Rs. 999 Only</div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <h2>Elegance Inspired by Tradition</h2>
+        <p>At Zainab Cloths House, we believe fashion should feel special, comfortable, and confident. Our collection brings together premium fabrics and modern designs for a style inspired by elegance. Make every outfit an opportunity to express yourself.</p>
+        <a href="https://wa.me/923058594571" class="shop-btn">Shop Now</a>
+    </section>
+
+    <!-- Model Image -->
+    <section class="model-section">
+        <img src="https://via.placeholder.com/600x500/e1bee7/4a148c?text=Zainab+Cloths+House+Model" alt="Model">
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2>Rebuild Your Style with Zainab Cloths House</h2>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-icon">🌿</div><p>Pure Fabrics</p></div>
+            <div class="feature-item"><div class="feature-icon">✨</div><p>Non-Toxic Dyes</p></div>
+            <div class="feature-item"><div class="feature-icon">🤝</div><p>Handmade Quality</p></div>
+            <div class="feature-item"><div class="feature-icon">🚚</div><p>Fast Shipping</p></div>
+        </div>
+    </section>
+
+    <!-- Most Popular Products -->
+    <section class="products">
+        <h2>Most Popular Products</h2>
+        <div class="product-card">
+            <img src="https://via.placeholder.com/500x300/f3e5f5/4a148c?text=Embroidered+Lawn+Suit" alt="Suit">
+            <div class="product-info">
+                <h3>Embroidered Lawn Suit</h3>
+                <div class="stars">★★★★★</div>
+                <p style="font-size:13px; color:#555; margin-bottom:10px;">Premium 3-piece embroidered lawn suit with chiffon dupatta and cambric trouser. Perfect for daily and party wear.</p>
+                <span class="old-price">Rs. 2,000.00</span> <span class="new-price">Rs. 999.00</span>
+                <br>
+                <a href="https://wa.me/923058594571?text=Mujhe%20Embroidered%20Lawn%20Suit%20(Rs.%20999)%20order%20karna%20hai." class="add-cart">Add to Cart</a>
             </div>
         </div>
     </section>
 
-    <!-- Tagline Strip -->
-    <div class="tagline">
-        ✦ Stylish • Comfortable • Affordable Fashion ✦
-    </div>
-
-    <!-- About Section -->
-    <section class="about">
-        <h2>Elegance Inspired by Tradition</h2>
-        <p>At Zainab Cloths House, we believe fashion should feel special, comfortable, and confident. Our collection brings together premium fabrics and modern designs for a style inspired by elegance.</p>
-        <p>Make every outfit an opportunity to express yourself, embrace comfort, and shine with confidence.</p>
-        <h3>Zainab Cloths House — Elegant Fashion.</h3>
+    <!-- Before & After -->
+    <section class="before-after">
+        <h2>From Simple to Elegant & Beautiful</h2>
+        <p>Give your wardrobe the style it deserves with Zainab Cloths House.</p>
+        <div class="ba-grid">
+            <div class="ba-card">
+                <img src="https://via.placeholder.com/260x350/ccc/666?text=Before" alt="Before">
+                <div class="ba-label">BEFORE</div>
+            </div>
+            <div class="ba-card">
+                <img src="https://via.placeholder.com/260x350/e1bee7/4a148c?text=After" alt="After">
+                <div class="ba-label">AFTER</div>
+            </div>
+        </div>
     </section>
 
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/923058594571?text=Assalam%20o%20Alaikum!%20Mujhe%20Zainab%20Cloths%20House%20se%20suit%20order%20karna%20hai." class="float-wa">💬</a>
+    <!-- Why Shop With Us -->
+    <section class="why-us">
+        <h2>Why shop with Us?</h2>
+        <div class="why-grid">
+            <div class="why-item"><div class="icon">✔️</div><h4>Quality First</h4><p>Quality-focused products selected with care.</p></div>
+            <div class="why-item"><div class="icon">🚚</div><h4>Nationwide Delivery</h4><p>Delivery options for customers across Pakistan.</p></div>
+            <div class="why-item"><div class="icon">🛒</div><h4>Convenient Ordering</h4><p>Simple online shopping and WhatsApp inquiries.</p></div>
+            <div class="why-item"><div class="icon">🎧</div><h4>Customer Support</h4><p>Help and assistance when you need it.</p></div>
+        </div>
+    </section>
 
-    <!-- Alert Box -->
-    <div id="alertBox" class="alert"></div>
+    <!-- Commitment -->
+    <section class="commitment">
+        <h2>Our Commitment</h2>
+        <h3>ZERO COMPROMISE ON QUALITY</h3>
+        <p>We believe customer trust is earned through product quality, dependable service, and care at every stage of the shopping experience.</p>
+        <h3>100% FOCUS ON CUSTOMER SATISFACTION</h3>
+    </section>
 
-    <script>
-        function showAlert(msg) {
-            const box = document.getElementById('alertBox');
-            box.innerText = msg;
-            box.style.display = 'block';
-            setTimeout(() => { box.style.display = 'none'; }, 2500);
-        }
-    </script>
+    <!-- Reviews -->
+    <section class="reviews">
+        <h2>Loved by Our Customers</h2>
+        <div style="font-size:20px; font-weight:bold;">EXCELLENT</div>
+        <div style="color:#d4af37; font-size:22px;">★★★★★</div>
+        <p style="font-size:12px; margin-bottom:15px;">Based on 17 reviews</p>
+        <div class="review-card">
+            <div class="review-header">
+                <div class="review-avatar">L</div>
+                <div>
+                    <h4>Lubna Sultan</h4>
+                    <p style="font-size:11px; color:#999;">2 months ago</p>
+                </div>
+            </div>
+            <p>Bohat acha suit hai, quality bohat zabardast hai. Maine apne beti ke liye order kiya tha, bilkul waisa hi mila jaisa picture mein tha. Inshallah dobara zaroor order karungi!</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">ZCH</div>
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Shop</a>
+            <a href="#">Contact</a>
+            <a href="#">FAQs</a>
+        </div>
+        <div class="social-icons">
+            <span>f</span>
+            <span>📷</span>
+            <span>🎵</span>
+            <span>▶️</span>
+        </div>
+        <p class="copyright">© 2026 Zainab Cloths House. All rights reserved.</p>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/923058594571" class="float-wa">💬</a>
 
 </body>
 </html>
