@@ -22,19 +22,14 @@
         .scrolling-strip span { display: inline-block; animation: scroll 15s linear infinite; font-size: 14px; }
         @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        /* Hero Banner */
-        .hero-banner { 
-            background: linear-gradient(rgba(74,20,140,0.55), rgba(106,27,154,0.55)), url('banner.png.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            color: #fff; 
-            padding: 90px 20px; 
-            text-align: center; 
+        /* Hero Banner - Perfect Fit (No cropping, full image visible) */
+        .hero-banner {
+            background: #2e0845 url('banner.png.jpg') no-repeat center center;
+            background-size: contain;
+            width: 100%;
+            height: 480px;
+            display: block;
         }
-        .hero-banner h1 { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 10px; }
-        .hero-banner p { font-size: 16px; margin-bottom: 20px; }
-        .hero-badge { display: inline-block; background: #d4af37; color: #2e0845; padding: 10px 25px; border-radius: 30px; font-weight: 600; font-size: 16px; }
 
         /* About Section */
         .about-section { padding: 60px 20px; text-align: center; max-width: 800px; margin: 0 auto; }
@@ -128,16 +123,8 @@
         <span>✦ Units Starting from Rs. 999 Only ✦ Premium Quality Fabric ✦ Cash on Delivery Available ✦ Order Now on WhatsApp: 0305 8594571 ✦</span>
     </div>
 
-    <!-- Hero Banner -->
- .hero-banner {
-    background: url('banner.png.jpg') no-repeat center center;
-    background-size: 100% auto;
-    background-color: #2e0845;
-    width: 100%;
-    height: auto;
-    min-height: 400px;
-    aspect-ratio: 16 / 9;
-}
+    <!-- Hero Banner (Only image, no duplicate text) -->
+    <section class="hero-banner"></section>
 
     <!-- About Section -->
     <section class="about-section">
